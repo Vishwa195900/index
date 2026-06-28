@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday MY LOVE ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: transparent;
+      z-index: -2;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-family: 'Dancing Script', cursive;
+      color: #ff8bd7;
+      text-shadow: 0 0 25px rgba(255, 105, 180, 0.9);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff4da6;
+      }
+      to {
+        text-shadow: 0 0 30px #ffb3d9;
+      }
+    }
+
+    .typing {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      max-width: 700px;
+      line-height: 2;
+      color: #f8d7ff;
+      min-height: 120px;
+    }
+
+    .section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      color: #ff9ae6;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 25px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: 0.4s ease;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .gallery-card p {
+      padding: 15px;
+      font-size: 1rem;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .timeline-card {
+      background: rgba(255,255,255,0.08);
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s;
+    }
+
+    .timeline-card:hover {
+      transform: scale(1.02);
+    }
+
+    .message-box {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(15px);
+      line-height: 2;
+      font-size: 1.2rem;
+      color: #ffe8fa;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .countdown {
+      font-size: 2rem;
+      margin-top: 20px;
+      color: #ffd4f4;
+    }
+
+    .heart-btn {
+      margin-top: 40px;
+      background: linear-gradient(45deg, #ff4da6, #ff99cc);
+      border: none;
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(255,105,180,0.6);
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(20,20,40,0.95);
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      z-index: 1000;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 0 50px rgba(255,105,180,0.7);
+    }
+
+    .popup h2 {
+      color: #ff9ad5;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4da6;
+      color: white;
+      cursor: pointer;
+    }
+
+    .final-screen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .final-screen h1 {
+      font-size: 4rem;
+      color: #ffb3df;
+      font-family: 'Dancing Script', cursive;
+      text-shadow: 0 0 25px rgba(255,182,193,0.9);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -50px;
+      color: rgba(255, 182, 193, 0.8);
+      font-size: 24px;
+      animation: floatUp 10s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    audio {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+
+      .final-screen h1 {
+        font-size: 2.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<section class="hero">
+  <h1>Happy Birthday Sri Pradha.S ❤️</h1>
+  <div class="typing" id="typing"></div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Our Beautiful Memories ❤️</h2>
+
+  <div class="gallery">
+
+    <div class="gallery-card">
+      <img src="childhood pic.jpeg" alt="memory">
+      <p>Childhood Picture Together ❤️</p>
+    </div> 
+
+    <div class="gallery-card">
+      <img src="first dating together.jpeg" alt="memory">
+      <p>First Dating Together ❤️✨</p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="first hug.jpeg" alt="memory">
+      <p>First Hug 🤗✨ </p>
+    </div>
+
+     <div class="gallery-card">
+      <img src="first kiss.jpeg" alt="memory">
+      <p>First Kiss 😘❤️  </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="fun.jpeg" alt="memory">
+      <p>Funny Picture And Lovely Picture 🥰✨  </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="promise.jpeg" alt="memory">
+      <p>First Promise 🤞💍 I Never Let Her Go🥰 </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="rose.jpeg" alt="memory">
+      <p>I Give Rose For Her Birthday 🌹✨   </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="gift.jpeg" alt="memory">
+      <p>I Gifted To Her 1st Anniversary Birthday 🐼🌹🤗</p>                      
+    </div>
+
+    <div class="gallery-card">
+      <img src="bus stop.jpeg" alt="memory">
+      <p>After The Lotzzzz Of Fight We Pachup 🤗✨  </p>                
+    </div>
+
+    <div class="gallery-card">
+      <img src="vs.jpeg" alt="memory">
+      <p>That vs Keychain Gift More Emotion ❤️✨ </p>                
+    </div>
+
+    <div class="gallery-card">
+      <img src="panda.jpeg" alt="memory">
+      <p>I Gifted Panda Keychain To My Lovely Panda 🐼😍 </p>          
+    </div>
+
+    <div class="gallery-card">
+      <img src="lovely.jpeg" alt="memory">
+      <p>Angry Fight Finish With Lovely Memories 🥰 </p>         
+    </div>
+    
+    
+    <div class="gallery-card">
+      <img src="hands.jpeg" alt="memory">
+      <p>Whatever Happens She Never Leave My Hands 😍✨ </p>        
+    </div>
+
+    <div class="gallery-card">
+      <img src="pichavaram.jpeg" alt="memory">
+      <p>Pichavaram Mangrove Forest Boating 🤗❤️  </p>        
+    </div>
+
+    <div class="gallery-card">
+      <img src="imetitate.jpeg" alt="memory">
+      <p>I Act Likes Her Faces 😊😍  </p>              
+    </div>
+
+    <div class="gallery-card">
+      <img src="sight.jpeg" alt="memory">
+      <p>I Never Tell You One Thing Whenever I Winked At You "Na Romba Sight Adichikurran 🥰🐼" </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="ttrain travel.jpeg" alt="memory">
+      <p>First Train Travel Together 😍❤️  </p>           
+    </div>
+
+    <div class="gallery-card">
+      <img src="KARAIKAL BEEACH S.jpeg" alt="memory">
+      <p>Karaikal Beach Dating ✨😊 </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="love12.jpeg" alt="memory">
+      <p>Again I Promise Her This Picture Never Fade My Mind 🤞🥰 </p>         
+    </div>
+
+    <div class="gallery-card">
+      <img src="tea.jpeg" alt="memory">
+      <p>Tea With Kulfi 😍✨</p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="theatre.jpeg" alt="memory">
+      <p>Movie Dating On My Birthday 🤗❤️ </p>       
+    </div>
+
+    <div class="gallery-card">
+      <img src="ballon.jpeg" alt="memory">
+      <p>Valentine's Day Special Memories ❤️🌹 </p>      
+    </div>
+
+    <div class="gallery-card">
+      <img src="iconic.jpeg" alt="memory">
+      <p>Iconic Picture Of Ourself And Favorite Pose 😍✨ </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="hotel pose.jpeg" alt="memory">
+      <p>Beautiful Moments With You 🐼😊</p>               
+    </div>
+
+    <div class="gallery-card">
+      <img src="iv.jpeg" alt="memory">
+      <p> Kerala IV Trip In Echo Point Area 🤗😍 </p>       
+    </div>
+
+    <div class="gallery-card">
+      <img src="pre wedding.jpeg" alt="memory">
+      <p>This Picture Is A Pre Wedding Photoshoot ❤️🤞 </p>      
+    </div>
+
+    <div class="gallery-card">
+      <img src="kochi.jpeg" alt="memory">
+      <p>Kochin Beach Dateing 😊🌹  </p>      
+    </div>
+
+    <div class="gallery-card">
+      <img src="last day.jpeg" alt="memory">
+      <p>Last day Of the Avc College Picture ✨ </p>     
+    </div>
+
+    <div class="gallery-card">
+      <img src="temple.jpeg" alt="memory">
+      <p>Chidambaram Temple Dating ❤️😊  </p>     
+    </div>
+
+    <div class="gallery-card">
+      <img src="diwavi.jpeg" alt="memory">
+      <p>Diwali Night Outing 🤞😍 </p>              
+    </div>
+
+    <div class="gallery-card">
+      <img src="vishwa bday.jpeg" alt="memory">
+      <p>The Most Memorable My Birthday Is I Celabrate With You 💍🐼 </p>      
+    </div>
+
+    <div class="gallery-card">
+      <img src="overall.jpeg" alt="memory">
+      <p>All Of My Memories Into One Frame ❤️🌹 </p>      
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Our Love Story </h2>
+
+  <div class="timeline">
+
+    <div class="timeline-card">
+      <h3> First Meet</h3>
+      <p>In (22/08/2022) That day I met you became the most beautiful chapter of my life.</p>
+    </div>
+
+    <div class="timeline-card">
+      <h3> First Chat</h3>
+      <p> In (13/09/2022) Our Conversations Build Slowly Became My Most Favorite Part Of My Life.</p>
+    </div>
+
+    <div class="timeline-card">
+      <h3>❤️ Special Moments</h3>
+      <p>Every Smile, Every Cry, Every Travel, Every memories etc.. with you That My Most Special Moments.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">A Message For You </h2>
+
+  <div class="message-box">
+    No Matter What Happens,<br><br>
+
+    I Will Always Care For You,<br>
+    Support You,<br>
+    And Stay Beside You.<br><br>
+
+    You Are My Happiness,<br>
+    My Peace,<br>
+    And My Favorite Person Forever ❤️
+
+    <div class="countdown" id="countdown"></div>
+
+    <button class="heart-btn" onclick="showPopup()">Click My Heart ❤️</button>
+  </div>
+</section>
+
+<div class="popup" id="popup">
+  <h2>Secret Message ❤️</h2>
+  <p>
+    I May Not Be Perfect,<br>
+    But My Love For You Is Real.<br><br>
+
+    Thank You For Being Part Of My Life 
+  </p>
+
+  <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<section class="final-screen">
+  <h1>I Love You Forever ❤️</h1>
+</section>
+
+<audio autoplay loop controls>
+  <source src="The-Love-Bug-Has-Bitten.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+  // Typing animation
+  const text = [
+    'You Are The Most Beautiful Part Of My Life ❤️',
+    'Every Moment With You Feels Special ✨',
+    'Thank You For Coming Into My Life '
+  ];
+
+  let line = 0;
+  let char = 0;
+  const typing = document.getElementById('typing');
+
+  function typeText() {
+    if (line < text.length) {
+      if (char < text[line].length) {
+        typing.innerHTML += text[line].charAt(char);
+        char++;
+        setTimeout(typeText, 60);
+      } else {
+        typing.innerHTML += '<br><br>';
+        line++;
+        char = 0;
+        setTimeout(typeText, 700);
+      }
+    }
+  }
+
+  typeText();
+
+  // Countdown since meeting
+  const meetDate = new Date('2023-01-17');
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = now - meetDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById('countdown').innerHTML =
+      `❤️ Together for ${days} beautiful days ❤️`;
+  }
+
+  updateCountdown();
+
+  // Popup
+  function showPopup() {
+    document.getElementById('popup').style.display = 'block';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+    heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+
+  setInterval(createHeart, 400);
+
+  // Stars background
+  const starsContainer = document.getElementById('stars');
+
+  for (let i = 0; i < 200; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.animationDuration = Math.random() * 3 + 1 + 's';
+
+    starsContainer.appendChild(star);
+  }
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
